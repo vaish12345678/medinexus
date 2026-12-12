@@ -35,3 +35,5 @@ build/
 .env
 .env.*
 application.properties
+# Local password utility
+/src/main/java/com/medinexus/passgenerator.java

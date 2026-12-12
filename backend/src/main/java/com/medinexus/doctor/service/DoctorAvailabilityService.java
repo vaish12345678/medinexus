@@ -46,7 +46,7 @@ public class DoctorAvailabilityService {
 
         // Doctor must be verified
         if (doctor.getVerificationStatus()
-                != VerificationStatus.VERIFIED) {
+                !=  VerificationStatus.VERIFIED) {
 
             throw new RuntimeException(
                     "Only a verified doctor can add availability"
