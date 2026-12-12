@@ -1,18 +1,72 @@
 # Medinexus – Healthcare Management Platform
 
-Medinexus is a healthcare management platform designed to connect patients, doctors, pharmacies, and hospitals through a centralized application. It combines a React frontend with a Java Spring Boot backend to support healthcare workflows, authentication, doctor verification, and related services.
+Medinexus is a centralized healthcare management platform designed to connect patients, doctors, hospitals, pharmacies and administrators through one application. It combines a React frontend with a Java Spring Boot backend and MySQL database to support healthcare-related workflows, patient and doctor management, consultations, prescriptions, nearby healthcare services and more.
 
 ## About This Project
 
-- **What it does:** Provides a centralized healthcare platform with separate interfaces for patients, doctors, pharmacies, hospitals, and administrators.
-- **My contribution:** Worked on frontend and backend development, including React-based interfaces and REST API development using Java and Spring Boot.
-- Designed backend components using controllers, services, DTOs, entities, and repositories.
-- Implemented database operations using Spring Data JPA and MySQL.
-- Worked on authentication and authorization using Spring Security and JWT.
-- Implemented request validation and centralized exception handling.
-- Integrated external services including Google Places, Cloudinary, and Google Gemini.
-- **Hardest problem solved:** Implementing secure healthcare workflows with role-based access and doctor verification.
-- **What I would improve next:** Expand automated test coverage, improve API documentation, and strengthen production-oriented error handling and configuration.
+- **What it does:** Provides a unified healthcare platform with separate interfaces and workflows for patients, doctors, pharmacies, hospitals and administrators.
+- **My contribution:** Contributed to frontend and backend development, including React interfaces and REST API development using Java and Spring Boot.
+- **Backend work:** Worked with controllers, services, DTOs, entities and repositories; implemented database persistence, authentication, authorization, request validation and exception handling.
+- **Platform modules:** Worked on healthcare workflows involving doctor verification and availability, consultations, prescriptions, pharmacy and medicine-related services, and nearby healthcare facilities.
+- **Integrations:** Worked with Google Places, Cloudinary and Google Gemini integrations.
+- **Hardest problem:** Implementing secure healthcare workflows with role-based access and doctor verification while keeping the backend organized into separate layers.
+- **What I would improve next:** Expand automated tests across all modules, improve API documentation, strengthen error handling and complete production-ready deployment configuration.
+
+## Platform Modules and Features
+
+### 1. Patient Management
+- Patient-facing interface and healthcare workflows.
+- Patient account and profile-related functionality.
+- Access to healthcare services available through the platform.
+
+### 2. Doctor Management
+- Doctor-facing interface and profile management.
+- Doctor verification workflows.
+- Doctor availability management.
+- Role-based access to doctor-specific functionality.
+
+### 3. Appointments and Consultations
+- Healthcare appointment and consultation-related workflows.
+- Patient and doctor interactions through the platform.
+- Consultation-related management features.
+
+### 4. Digital Prescriptions
+- Prescription-related healthcare workflows.
+- Digital prescription management functionality.
+
+### 5. Nearby Healthcare Services and Google Maps
+- Google Places integration for location-based healthcare discovery.
+- Nearby healthcare facilities and service discovery.
+- Nearby hospitals, pharmacies and blood banks.
+- Nearby ambulance service discovery through the available backend endpoint.
+
+**Note:** Nearby ambulance discovery should not be confused with a complete ambulance booking workflow.
+
+### 6. Pharmacy and Medicine Management
+- Pharmacy-facing interface.
+- Medicine-related browsing and management workflows.
+- Medicine ordering-related functionality.
+
+### 7. Blood and Organ Donation
+- Blood donation and blood request-related workflows.
+- Nearby blood bank discovery.
+- Organ donation request-related functionality.
+
+### 8. Hospital Management
+- Hospital-facing interface and hospital profile-related functionality.
+- Hospital-related management workflows.
+- Department, doctor and bed management screens.
+
+### 9. AI-Assisted Healthcare
+- Google Gemini integration for AI-assisted healthcare functionality, including the symptom-checker feature.
+
+### 10. Authentication and Administration
+- JWT-based authentication.
+- Role-based authorization using Spring Security.
+- Separate interfaces for different user roles.
+- Administrative management functionality.
+
+> **Implementation note:** Medinexus is a work in progress. The availability of a frontend screen does not necessarily mean every related backend workflow is complete. Some features and integrations may require further backend implementation and testing.
 
 ## Technology Stack
 
@@ -32,6 +86,7 @@ Medinexus is a healthcare management platform designed to connect patients, doct
 - Hibernate
 - Spring Security
 - JWT
+- Jakarta Bean Validation
 - Maven
 
 ### Database
@@ -71,9 +126,12 @@ medinexus/
 
 ## Backend Architecture
 
-The backend follows a layered architecture:
+The backend follows a layered architecture to separate request handling, business logic and database operations.
 
 ```text
+Client / Frontend
+       |
+       v
 Controller Layer
        |
        v
@@ -86,42 +144,42 @@ Repository Layer
 MySQL Database
 ```
 
-- **Controller Layer:** Handles incoming HTTP requests and returns responses.
-- **Service Layer:** Contains business logic and validation.
+- **Controller Layer:** Handles HTTP requests and returns API responses.
+- **Service Layer:** Contains business logic and application rules.
 - **Repository Layer:** Handles database operations through Spring Data JPA.
-- **Entity Layer:** Represents database entities.
-- **DTO Layer:** Defines request and response data structures.
+- **Entity Layer:** Represents database entities and relationships.
+- **DTO Layer:** Defines request and response structures.
 
-## Key Backend Features
+## Key Backend Capabilities
 
-- REST API development.
+- REST API development using Spring Boot.
 - JWT-based authentication.
 - Role-based authorization using Spring Security.
 - Request validation using Jakarta Bean Validation.
 - Centralized exception handling.
 - Doctor verification checks.
 - Doctor availability management.
-- Database persistence using Spring Data JPA.
-- External API integrations.
+- MySQL persistence using Spring Data JPA and Hibernate.
+- Integration with external services.
 
 ## Example API – Add Doctor Availability
 
 This endpoint allows an authenticated and verified doctor to add an availability slot.
 
-**Endpoint**
+### Endpoint
 
 ```http
 POST /api/doctors/availability
 ```
 
-**Authentication**
+### Authentication
 
 ```http
 Authorization: Bearer <JWT_TOKEN>
 Content-Type: application/json
 ```
 
-**Request Body**
+### Request Body
 
 ```json
 {
@@ -131,7 +189,7 @@ Content-Type: application/json
 }
 ```
 
-**Illustrative Successful Response**
+### Illustrative Successful Response
 
 ```json
 {
@@ -144,14 +202,15 @@ Content-Type: application/json
 }
 ```
 
-**Validation and Business Rules**
+### Validation and Business Rules
 
-- Day of the week, start time, and end time are required.
+- Day of the week, start time and end time are required.
 - Start time must be earlier than end time.
 - Only verified doctors can add availability.
-- The endpoint requires the DOCTOR role.
+- The endpoint requires the `DOCTOR` role.
+- A doctor cannot delete another doctor's availability record.
 
-**Example Invalid Input**
+### Example Invalid Input
 
 ```json
 {
@@ -196,7 +255,7 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Create a `.env` file inside the backend directory:
+Create a `.env` file inside the `backend` directory:
 
 ```properties
 DB_USERNAME=your_mysql_username
@@ -215,7 +274,7 @@ GEMINI_API_KEY=your_gemini_api_key
 
 Replace the placeholders with your own configuration values.
 
-**Security:** Never commit real credentials, passwords, JWT secrets, or API keys to GitHub.
+**Security:** Never commit real credentials, passwords, JWT secrets or API keys to GitHub.
 
 ### 4. Run the Backend
 
@@ -251,7 +310,7 @@ Install dependencies:
 npm install
 ```
 
-The frontend includes an `.env.example` file. For local development, create a `.env` file with:
+Create a `.env` file if required:
 
 ```env
 VITE_API_URL=http://localhost:8081/api
@@ -279,13 +338,13 @@ npm run build
 
 The backend uses JUnit 5 and Mockito for automated testing.
 
-Run the complete backend test suite from the `backend` directory:
+Run the backend test suite from the `backend` directory:
 
 ```bash
 mvn clean test
 ```
 
-**Current verified test results:**
+### Current Verified Test Results
 
 - Total tests: 5
 - Failures: 0
@@ -303,22 +362,21 @@ The application context loading test also verifies that the Spring Boot applicat
 
 ## AI Tools Used
 
-- **ChatGPT (OpenAI):** Used for development assistance, backend code review, debugging support, test-case drafting, and README preparation.
-- **Google Gemini:** Used for frontend development assistance and suggestions.
+- **ChatGPT (OpenAI):** Used for development assistance, debugging support, backend code review, test-case drafting and README preparation.
+- **Google Gemini:** Used for frontend development assistance and suggestions, as well as the project's Gemini-based integration.
 
-AI tools were used as development aids. Project implementation and integration were carried out as part of the development work.
+AI tools were used as development aids. The project implementation, code integration and testing were carried out as part of the development work.
 
 ## Future Improvements
 
-- Expand automated testing across backend API workflows.
+- Expand automated test coverage across all backend modules.
 - Add comprehensive API documentation.
 - Improve exception handling with more specific application exceptions.
-- Strengthen production database configuration and deployment practices.
+- Complete and test remaining frontend-to-backend workflows.
+- Strengthen production database configuration, security and deployment practices.
 
 ## Repository
 
 **GitHub:** https://github.com/vaish12345678/medinexus
 
 ---
-
-This project is a work in progress, and further improvements are planned as development continues.
